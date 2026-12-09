@@ -1,0 +1,29 @@
+{
+  "description": "TutorFlow: minimal context and session cleanup",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$TUTORFLOW_AGENTS/hooks/codex.py\"",
+            "statusMessage": "TutorFlow: session context",
+            "additionalContextLimit": 2000
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$TUTORFLOW_AGENTS/hooks/codex.py\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

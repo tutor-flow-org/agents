@@ -1,0 +1,24 @@
+name: GitHub relationships
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft]
+  issues:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Номер PR для повторного аудита
+        required: false
+        type: string
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  statuses: write
+concurrency:
+  group: relationships-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  relationships:
+    uses: tutor-flow-org/.github/.github/workflows/reusable-relationships.yml@637a03b81580b468f57ae4fa3ac61beeaacf5164
