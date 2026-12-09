@@ -21,4 +21,4 @@ concurrency:
   cancel-in-progress: false
 jobs:
   relationships:
-    uses: tutor-flow-org/.github/.github/workflows/reusable-relationships.yml@637a03b81580b468f57ae4fa3ac61beeaacf5164
+    uses: tutor-flow-org/.github/.github/workflows/reusable-relationships.yml@0280b2f49b1de58c06e3cf5fdb808a191a188c3b
